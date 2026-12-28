@@ -134,6 +134,21 @@ footer p { margin: 0; }
 
 .logo svg { color: var(--accent); }
 
+/* ---------- links ---------- */
+
+.links {
+  display: flex;
+  flex-wrap: wrap;               /* wraps onto a new line on narrow screens */
+  gap: 0.5rem 1.5rem;            /* row gap | column gap */
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;              /* no bullet points */
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
 /* ---------- Intro ---------- */
 .intro {
   padding: 3rem 0;
