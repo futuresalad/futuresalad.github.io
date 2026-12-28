@@ -163,7 +163,7 @@ footer p { margin: 0; }
 
 @media (max-width: 40rem) {
   .intro-inner { grid-template-columns: 1fr; }
-  .portrait { order: -1; width: 8rem; }   /* photo above the text */
+  .portrait { order: -1; width: 12rem; justify-self: center; }
 }
 
 /* ---------- Cards ---------- */
