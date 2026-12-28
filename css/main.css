@@ -1,27 +1,37 @@
-/* ---------- Colors ---------- */
+/* ==========================================================================
+   Workbench theme
+   Order: variables → fonts → base → layout → components
+   ========================================================================== */
+
+/* ---------- Variables ---------- */
 :root {
   color-scheme: light;
 
-  --bg:     #fcfbf8;
-  --fg:     #141414;
-  --muted:  #6b6b6b;
-  --accent: #6b6b6b;
-  --surface:#f7f5f0;   /* cards: a touch lighter than --bg, like paper on the grid */
-  --line:   #141414;
-  --grid:   #cdc8be;
-  --active: #00dc76;
+  /* Colours */
+  --bg:      #fcfbf8;
+  --fg:      #141414;
+  --muted:   #6b6b6b;   /* secondary text */
+  --accent:  #007a45;   /* links, logo icon */
+  --active:  #00dc76;   /* bright green: hover lines, focus ring (not for text) */
+  --surface: #f7f5f0;   /* cards, portrait frame */
+  --line:    #141414;   /* borders */
+  --grid:    #cdc8be;   /* background dots */
 
-  --font-display: "Big Shoulders Display", system-ui, sans-serif;
-  --font-mono:    "Share Tech Mono", ui-monospace, monospace;
-  --font-fallback:    system-ui, sans-serif;
+  /* Fonts */
+  --font-display:  "Big Shoulders Display", system-ui, sans-serif;
+  --font-mono:     "Share Tech Mono", ui-monospace, monospace;
+  --font-fallback: system-ui, sans-serif;
+
+  /* Layout */
+  --content-width: min(48rem, 100% - 2rem);   /* the centered column */
 }
 
 /* ---------- Fonts ---------- */
 @font-face {
   font-family: "Big Shoulders Display";
   src: url("/fonts/big-shoulders-display.woff2") format("woff2");
-  font-weight: 100 900;      
-  font-display: swap;        /* show text immediately in a fallback font, swap when loaded */
+  font-weight: 100 900;   /* variable font: whole weight range */
+  font-display: swap;     /* show fallback text until the font has loaded */
 }
 
 @font-face {
@@ -31,18 +41,86 @@
   font-display: swap;
 }
 
-/* ---------- Typography ---------- */
-h1, h2, h3 {
+/* ---------- Base ---------- */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;      /* sticky footer: at least the window height */
+  margin: 0;
   font-family: var(--font-mono);
-  font-weight: 400;
+  line-height: 1.6;
+  color: var(--fg);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+h1, h2, h3 {
+  font-weight: 400;       /* the mono font has no bold: avoid faked bold */
   line-height: 1.1;
 }
 
-time, code {
-  font-family: var(--font-mono);
+code {
+  font-family: var(--font-mono);   /* browsers give <code> their own monospace */
 }
 
-/* ---------- Header ---------- */
+a { color: var(--accent); }
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;     /* gap between text and underline */
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+a:hover {
+  color: var(--fg);
+  text-decoration-color: var(--active);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--active);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Layout ---------- */
+header,
+footer {
+  width: var(--content-width);
+  margin-inline: auto;
+}
+
+header {
+  padding: 2.5rem 0 1.5rem;
+}
+
+main {
+  flex: 1;                /* grows, pushing the footer to the bottom */
+  display: grid;
+  grid-template-columns: 1fr var(--content-width) 1fr;
+  align-content: start;   /* don't stretch rows to fill the height */
+}
+
+main > * {
+  grid-column: 2;         /* every direct child: middle column */
+}
+
+.full-bleed {
+  grid-column: 1 / -1;    /* edge to edge */
+}
+
+footer {
+  margin-top: 4rem;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+footer p { margin: 0; }
+
+/* ---------- Logo ---------- */
 .logo {
   display: inline-flex;
   align-items: center;
@@ -54,8 +132,38 @@ time, code {
   font-size: 1.5rem;
 }
 
-.logo svg {
-  color: var(--accent);
+.logo svg { color: var(--accent); }
+
+/* ---------- Intro ---------- */
+.intro {
+  padding: 3rem 0;
+  margin-bottom: 3rem;
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  border-block: 1px solid var(--line);
+}
+
+.intro-inner {
+  width: var(--content-width);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr auto;   /* text: remaining space | photo: own size */
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.intro h1 { margin-top: 0; }
+
+.portrait {
+  width: 15rem;
+  height: auto;
+  padding: 0.4rem;
+  background: var(--surface);
+  border-radius: 4px;
+}
+
+@media (max-width: 40rem) {
+  .intro-inner { grid-template-columns: 1fr; }
+  .portrait { order: -1; width: 8rem; }   /* photo above the text */
 }
 
 /* ---------- Cards ---------- */
@@ -67,7 +175,7 @@ time, code {
 
 .card {
   display: block;
-  padding: .8rem .8rem;
+  padding: 0.8rem;
   background: var(--surface);
   border: 1.5px solid var(--line);
   border-radius: 4px;
@@ -76,46 +184,118 @@ time, code {
   transition: border-color 0.15s, transform 0.15s;
 }
 
+.card:hover {
+  transform: translateY(-1px);
+  border-color: var(--active);
+}
+
 .card img {
-  display: block;
+  display: block;         /* removes the gap below inline images */
   width: 100%;
   height: auto;
 }
 
 .card-body {
-  padding: 1.2rem 0rem .1rem;
-}
-
-.card:hover {
-  transform: translateY(-1px); 
-  border: 2px solid var(--active);
+  padding: 1.2rem 0 0.1rem;
 }
 
 .card h3 {
-  margin: 0 0 0.5rem;     /* more space below the title */
+  margin: 0 0 0.5rem;
   font-size: 1.15rem;
 }
 
 .card p {
   margin: 0;
-  font-size: 0.85rem;     /* description clearly smaller */
+  font-size: 0.85rem;
   line-height: 1.5;
   color: var(--muted);
 }
 
-/* ---------- Base ---------- */
-body {
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: 0 1rem;
-  font-family: var(--font-mono);
-  line-height: 1.6;
-  background: var(--bg);
-  color: var(--fg);
-  background-image: radial-gradient(circle, var(--grid) 1px, transparent 1.5px);
-  background-size: 36px 36px;
+/* ---------- Prose (article text) ---------- */
+.prose {
+  font-family: var(--font-fallback);
 }
 
-a { color: var(--accent); }
+.prose {
+  max-width: 65ch;
+}
 
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 15%, transparent);
+  border-radius: 3px;
+  font-size: 0.9em;
+}
 
+.prose h2 {
+  font-family: var(--font-mono);
+  margin: 3rem 0 1rem;       /* top | left+right | bottom */
+}
+
+.prose h3 {
+  font-family: var(--font-mono);
+  margin: 2rem 0 0.75rem;
+}
+
+.highlight > div {               /* Chroma's box that carries the background colour */
+  padding: 1rem 1.2rem;
+  border-radius: 4px;
+  overflow-x: auto;              /* long lines scroll instead of breaking the layout */
+  font-size: 0.85rem;
+  border: 1px solid var(--line);
+}
+
+.highlight pre {
+  margin: 0;                     /* the padding above provides the spacing */
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;      /* never wider than the column... */
+  height: auto;         /* ...and keep the proportions while shrinking */
+  margin: 2rem auto;    /* space above/below; centered if smaller than the column */
+  border-radius: 4px;
+}
+
+.prose > table {
+  width: 100%;
+  margin: 2rem 0;                  /* room above and below the table */
+  border-collapse: collapse;       /* cells share borders instead of doubling them */
+  border: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.prose > table th,
+.prose > table td {
+  padding: 0.7rem 1rem;            /* breathing room in every cell */
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 20%, transparent);
+}
+
+.prose > table tr:last-child td {
+  border-bottom: none;
+}
+
+.prose > table th {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);   /* clear line under the header */
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.prose blockquote {
+  margin: 1.5rem 0;                    /* no side indent: same edges as the code block */
+  padding: 0.8rem 1.2rem;              /* same horizontal padding as the code */
+  background: var(--surface);
+  border-left: 3px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.prose blockquote p {
+  margin: 0;
+}
