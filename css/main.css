@@ -1,0 +1,121 @@
+/* ---------- Colors ---------- */
+:root {
+  color-scheme: light;
+
+  --bg:     #fcfbf8;
+  --fg:     #141414;
+  --muted:  #6b6b6b;
+  --accent: #6b6b6b;
+  --surface:#f7f5f0;   /* cards: a touch lighter than --bg, like paper on the grid */
+  --line:   #141414;
+  --grid:   #cdc8be;
+  --active: #00dc76;
+
+  --font-display: "Big Shoulders Display", system-ui, sans-serif;
+  --font-mono:    "Share Tech Mono", ui-monospace, monospace;
+  --font-fallback:    system-ui, sans-serif;
+}
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("/fonts/big-shoulders-display.woff2") format("woff2");
+  font-weight: 100 900;      
+  font-display: swap;        /* show text immediately in a fallback font, swap when loaded */
+}
+
+@font-face {
+  font-family: "Share Tech Mono";
+  src: url("/fonts/share-tech-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3 {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+time, code {
+  font-family: var(--font-mono);
+}
+
+/* ---------- Header ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fg);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.logo svg {
+  color: var(--accent);
+}
+
+/* ---------- Cards ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: block;
+  padding: .8rem .8rem;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  color: var(--fg);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card-body {
+  padding: 1.2rem 0rem .1rem;
+}
+
+.card:hover {
+  transform: translateY(-1px); 
+  border: 2px solid var(--active);
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;     /* more space below the title */
+  font-size: 1.15rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.85rem;     /* description clearly smaller */
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Base ---------- */
+body {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--fg);
+  background-image: radial-gradient(circle, var(--grid) 1px, transparent 1.5px);
+  background-size: 36px 36px;
+}
+
+a { color: var(--accent); }
+
+
