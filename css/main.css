@@ -227,6 +227,25 @@ footer p { margin: 0; }
   color: var(--muted);
 }
 
+/* ---------- Chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chips li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
 /* ---------- Prose (article text) ---------- */
 .prose {
   font-family: var(--font-fallback);
