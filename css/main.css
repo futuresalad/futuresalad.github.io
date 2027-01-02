@@ -244,6 +244,7 @@ footer p { margin: 0; }
   padding: 0.2rem 0.6rem;
   border: 1px solid var(--line);
   border-radius: 2px;
+
 }
 
 /* ---------- Prose (article text) ---------- */
@@ -273,7 +274,8 @@ footer p { margin: 0; }
   margin: 2rem 0 0.75rem;
 }
 
-.highlight > div {               /* Chroma's box that carries the background colour */
+.highlight > div,                /* with line numbers */
+.highlight > pre {               /* without line numbers */
   padding: 1rem 1.2rem;
   border-radius: 4px;
   overflow-x: auto;              /* long lines scroll instead of breaking the layout */
@@ -282,6 +284,7 @@ footer p { margin: 0; }
 }
 
 .highlight pre {
+  font-family: var(--font-mono); /* same font as the code: keeps line numbers aligned */
   margin: 0;                     /* the padding above provides the spacing */
 }
 
