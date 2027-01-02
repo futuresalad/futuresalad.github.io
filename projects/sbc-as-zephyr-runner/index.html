@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Setting up your Pi as a Zephyr Runner · Ephitronics</title>
+    <title>Setting up a Pi as a Zephyr Runner · Ephitronics</title>
   
     <link rel="stylesheet" href="/css/main.css">
   
@@ -25,11 +25,11 @@
   <main>
     
   <article>
-    <h1>Setting up your Pi as a Zephyr Runner</h1>
+    <h1>Setting up a Pi as a Zephyr Runner</h1>
     <time>29 December 2026</time>
     <div class="prose">
       <p><img src="preview.jpg" alt="Raspberry Pi 4 as runner for HIL testing"></p>
-<p>Over the holidays I wanted to add something useful to my home lab. The idea is to create a hardware-in-the-loop (HIL) setup that tests firmware on real hardware every time a pull request is opened. The virtual machine on GitHub builds the firmware, and the Pi only flashes it and runs the tests.</p>
+<p>Over the holidays I wanted to add something useful to the home lab. The idea is to create a hardware-in-the-loop (HIL) setup that tests firmware on real hardware every time a pull request is opened. The virtual machine on GitHub builds the firmware, and the Pi only flashes it and runs the tests.</p>
 <p><strong>What was used:</strong></p>
 <ul>
 <li>Raspberry Pi with a 64-bit OS (I used Ubuntu 26.04 LTS)</li>
@@ -167,10 +167,10 @@
 <p>The generated file needs three changes:</p>
 <ul>
 <li>Delete the entry whose port ends in <code>if00</code>.</li>
-<li>Set <code>platform</code> to your board. If it stays <code>unknown</code>, Twister will not run the tests on it.</li>
+<li>Set <code>platform</code> to your board. If it stays <code>unknown</code>, Twister will not run tests on it.</li>
 <li>Set <code>runner</code> to <code>nrfutil</code>.</li>
 </ul>
-<p>This is my result:</p>
+<p>This is the result:</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span>- <span style="color:#0550ae">connected</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span><span style="color:#cf222e">true</span><span style="color:#fff">
 </span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#0550ae">id</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span><span style="color:#0a3069">&#39;001057755503&#39;</span><span style="color:#fff">
 </span></span></span><span style="display:flex;"><span><span style="color:#fff">  </span><span style="color:#0550ae">platform</span><span style="color:#1f2328">:</span><span style="color:#fff"> </span>nrf54l15dk/nrf54l15/cpuapp<span style="color:#fff">

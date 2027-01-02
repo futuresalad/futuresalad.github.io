@@ -14,11 +14,11 @@
 		
 			<atom:link href="https://futuresalad.github.io/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Setting up your Pi as a Zephyr Runner</title>
+				<title>Setting up a Pi as a Zephyr Runner</title>
 				<link>https://futuresalad.github.io/projects/sbc-as-zephyr-runner/</link>
 				<pubDate>Tue, 29 Dec 2026 11:52:32 +0100</pubDate>
 				<guid>https://futuresalad.github.io/projects/sbc-as-zephyr-runner/</guid>
-				<description>&lt;p&gt;&lt;img src=&#34;preview.jpg&#34; alt=&#34;Raspberry Pi 4 as runner for HIL testing&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;Over the holidays I wanted to add something useful to my home lab. The idea is to create a hardware-in-the-loop (HIL) setup that tests firmware on real hardware every time a pull request is opened. The virtual machine on GitHub builds the firmware, and the Pi only flashes it and runs the tests.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;What was used:&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Raspberry Pi with a 64-bit OS (I used Ubuntu 26.04 LTS)&lt;/li&gt;&#xA;&lt;li&gt;nRF54L15 Devkit&lt;/li&gt;&#xA;&lt;li&gt;private GitHub repository with a Zephyr workspace&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Why private? In a public repository, a pull request from a stranger could run its own code on your Pi runner.&lt;/p&gt;</description>
+				<description>&lt;p&gt;&lt;img src=&#34;preview.jpg&#34; alt=&#34;Raspberry Pi 4 as runner for HIL testing&#34;&gt;&lt;/p&gt;&#xA;&lt;p&gt;Over the holidays I wanted to add something useful to the home lab. The idea is to create a hardware-in-the-loop (HIL) setup that tests firmware on real hardware every time a pull request is opened. The virtual machine on GitHub builds the firmware, and the Pi only flashes it and runs the tests.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;What was used:&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Raspberry Pi with a 64-bit OS (I used Ubuntu 26.04 LTS)&lt;/li&gt;&#xA;&lt;li&gt;nRF54L15 Devkit&lt;/li&gt;&#xA;&lt;li&gt;private GitHub repository with a Zephyr workspace&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Why private? In a public repository, a pull request from a stranger could run its own code on your Pi runner.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>
